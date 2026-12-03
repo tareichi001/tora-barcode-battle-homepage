@@ -329,6 +329,11 @@
     border-radius:12px;padding:9px 13px;font-weight:700;font-size:14px;
   }
   .trial-result{margin-top:16px;}
+  .trial-battle-cta{margin-top:14px;text-align:center;}
+  .trial-battle-cta[hidden]{display:none;}
+  .btn-trial-battle{width:100%;font-size:18px;padding:14px 24px;min-height:56px;}
+  .trial-battle-note{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.6;}
+  #battle{scroll-margin-top:72px;}
   .trial-empty{
     border:3px dashed var(--caramel);border-radius:20px;padding:22px 18px;text-align:center;
     color:var(--ink-soft);font-weight:700;font-size:14.5px;background:var(--paper);

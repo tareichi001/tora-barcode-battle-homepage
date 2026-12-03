@@ -112,6 +112,10 @@
           <div class="trial-result" id="trialResult" aria-live="polite">
             <div class="trial-empty">番号を入れて「戦士召喚」を押すと、ここに戦士があらわれます。</div>
           </div>
+          <div class="trial-battle-cta" id="trialBattleCta" hidden>
+            <button type="button" class="btn-summon btn-trial-battle" id="btnTrialBattle">⚔️ この戦士でバトル</button>
+            <span class="trial-battle-note" id="trialBattleNote">きょうのせんしと たいせん！ バトルの場所へ移動して、そのまま始まります。</span>
+          </div>
           <div class="share-row" id="trialShare" hidden>
             <span class="share-label">この戦士をシェア：</span>
             <a class="btn-share btn-x" id="shareTrialX" href="#" target="_blank" rel="noopener"><span class="sic" aria-hidden="true">𝕏</span>Xでポスト</a>
@@ -430,12 +434,16 @@
     toraSay();
     var shareBoxStart = document.getElementById("trialShare");
     if(shareBoxStart) shareBoxStart.hidden = true;
+    var ctaStart = document.getElementById("trialBattleCta");
+    if(ctaStart) ctaStart.hidden = true;
     resultEl.innerHTML = '<div class="summoning"><img decoding="async" src="tora-normal.webp" alt="">' + L("戦士を よんでいます…", "Summoning...") + '</div>';
     if(summonTimer) clearTimeout(summonTimer);
     summonTimer = setTimeout(function(){
       lastTrialWarrior = w;
       resultEl.innerHTML = warriorHTML(w, true);
       renderBattleSides();
+      var ctaDone = document.getElementById("trialBattleCta");
+      if(ctaDone) ctaDone.hidden = false;
       var shareBox = document.getElementById("trialShare");
       if(shareBox){
         updateTrialShare();
@@ -454,6 +462,17 @@
     if(d.length === 13 || d.length === 8){
       input.classList.add((d.length === 13 ? ean13CheckOk(d) : ean8CheckOk(d)) ? "ok" : "ng");
     }
+  });
+  /* 結果カード直下の「この戦士でバトル」：バトル欄へ移動して、そのままバトル開始 */
+  document.getElementById("btnTrialBattle").addEventListener("click", function(){
+    if(!lastTrialWarrior) return;
+    var battleBtn = document.getElementById("btnBattle");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("battle").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if(battleBtn.disabled) return;
+    setTimeout(function(){
+      if(!battleBtn.disabled) battleBtn.click();
+    }, reduce ? 120 : 650);
   });
   document.getElementById("btnDailyTry").addEventListener("click", function(){
     input.value = dCode;
@@ -824,6 +843,10 @@
     }
     var bb = document.getElementById("btnBattle");
     if(bb && !bb.disabled) bb.textContent = L("バトル開始！", "Start Battle!");
+    var tb = document.getElementById("btnTrialBattle");
+    if(tb) tb.textContent = L("⚔️ この戦士でバトル", "⚔️ Battle with this warrior!");
+    var tbn = document.getElementById("trialBattleNote");
+    if(tbn) tbn.textContent = L("きょうのせんしと たいせん！ バトルの場所へ移動して、そのまま始まります。", "Battle today's warrior! Moves to the battle area and starts right away.");
     input.placeholder = lang === "en" ? "e.g. 4901234567890" : "例：4901234567890";
   };
 })();
