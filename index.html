@@ -787,6 +787,11 @@
     .barcode-band{height:28px;}
     .step .step-img{width:72px;height:72px;}
     .battle-log{max-height:36vh;}
+    /* アーカイブは横画面でも縦画面と同じ縦積み構造（1行目＝日付＋召喚ボタン、2行目＝戦士情報の全幅行）にして、名前・タイプ・レア度を横書きで読めるようにする */
+    .arch-row{flex-wrap:wrap;row-gap:4px;}
+    .arch-row .aname{flex:1 1 100%;order:3;font-size:15px;}
+    .arch-row .aname small{font-size:12.5px;margin-top:2px;}
+    .arch-row .btn-copy{margin-left:auto;}
     .promo-video{max-width:min(100%, calc((100vh - 110px) * 16 / 9));margin-left:auto;margin-right:auto;}
     .feature-img,.story-img{max-width:min(860px,100%);margin-left:auto;margin-right:auto;}
     .flyer-preview{max-width:680px;}
@@ -800,7 +805,8 @@
     .step p{font-size:13px;text-align:left;}
     .warrior-grid{grid-template-columns:repeat(4,1fr);}
     .stat-row{grid-template-columns:repeat(4,1fr);}
-    .play-grid{grid-template-columns:1fr 1fr;}
+    /* あそべるコーナーは横画面でも1カラム全幅にする（2カラムだと「きょうのせんし」カードが半幅になり、アーカイブの戦士名が読めなくなるため） */
+    .play-grid{grid-template-columns:1fr;}
     .gallery-grid{grid-template-columns:repeat(6,1fr);}
     .g-item img{width:60px;height:60px;}
     .chars{grid-template-columns:repeat(3,1fr);}
