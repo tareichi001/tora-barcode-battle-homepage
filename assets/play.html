@@ -83,11 +83,10 @@
           </div>
           <div class="share-row">
             <span class="share-label">きょうのせんしをシェア：</span>
-            <button type="button" class="btn-share btn-x" id="shareDailyX"><span class="sic" aria-hidden="true">𝕏</span>Xでポスト（画像つき）</button>
+            <button type="button" class="btn-share btn-x" id="shareDailyX"><span class="sic" aria-hidden="true">𝕏</span>Xでポスト</button>
             <a class="btn-share btn-line" id="shareDailyLine" href="#" target="_blank" rel="noopener"><span class="sic" aria-hidden="true">💬</span>LINEで送る</a>
             <button type="button" class="btn-sub" id="btnCardSaveDaily">結果カードを画像で保存</button>
           </div>
-          <p class="share-note" id="shareDailyNote" hidden></p>
           <div class="archive" id="archive">
             <h4>過去のきょうのせんし（アーカイブ）</h4>
             <div id="archiveList"></div>
@@ -119,12 +118,11 @@
           </div>
           <div class="share-row" id="trialShare" hidden>
             <span class="share-label">この戦士をシェア：</span>
-            <button type="button" class="btn-share btn-x" id="shareTrialX"><span class="sic" aria-hidden="true">𝕏</span>Xでポスト（画像つき）</button>
+            <button type="button" class="btn-share btn-x" id="shareTrialX"><span class="sic" aria-hidden="true">𝕏</span>Xでポスト</button>
             <a class="btn-share btn-line" id="shareTrialLine" href="#" target="_blank" rel="noopener"><span class="sic" aria-hidden="true">💬</span>LINEで送る</a>
             <button type="button" class="btn-sub" id="btnCardSave">結果カードを画像で保存</button>
             <button type="button" class="btn-sub" id="btnCardShare">画像をシェア</button>
           </div>
-          <p class="share-note" id="shareTrialNote" hidden></p>
           <p class="play-note">出た戦士が気に入ったら、その番号をアプリで入力すれば、同じ戦士を本当に召喚できます。強い戦士が出る番号をさがしてみよう！</p>
         </article>
       </div>
@@ -346,8 +344,8 @@
   var dWarrior = createWarrior(dCode);
   var PAGE_URL = "https://tareichi001.github.io/tora-barcode-battle-homepage/assets/play.html";
   function setShare(xEl, lineEl, text){
-    /* Xボタンは画像つきポスト専用：クリック時に結果カード画像を生成して共有／ダウンロードする。
-       ここでは投稿文だけをボタンに保持し、href は付けない（LINEは従来どおりリンクで送る） */
+    /* Xボタンはクリック時に投稿文でXの投稿画面を開く。ここでは投稿文だけをボタンに保持する
+       （LINEは従来どおりリンクで送る） */
     if(xEl) xEl.dataset.shareText = text;
     if(lineEl) lineEl.href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(PAGE_URL) + "&text=" + encodeURIComponent(text);
   }
@@ -627,58 +625,11 @@
     saveCardImage(dWarrior, L("きょうのせんし", "Today's Warrior") + " " + dateLabel(new Date()));
   });
 
-  /* ===== Xへの画像つきポスト（きょうのせんし／お試し召喚 共通） =====
-     ・ファイル共有（navigator.share の files）に対応した環境（スマホ等）では、
-       結果カード画像＋投稿文を共有シートに出す（Xアプリを選ぶと画像付きで投稿できる）
-     ・非対応環境（PC等）では、結果カード画像をダウンロードしつつXの投稿画面を開き、
-       「ダウンロードした画像を添付してね」の案内を出す */
+  /* ===== Xへのポスト（きょうのせんし／お試し召喚 共通） =====
+     Xの投稿画面（intent）を直接開く文字投稿。画像を付けたい場合は
+     「結果カードを画像で保存」ボタンで保存した画像を添付してもらう */
   function xIntentUrl(text){
     return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(PAGE_URL) + "&hashtags=" + encodeURIComponent(LANG === "en" ? "TorasBarcodeBattle" : "とらのバーコードバトル");
-  }
-  function shareNoteText(){
-    return L("画像をダウンロードしました！ Xの投稿画面で、その画像を添付して投稿してね。", "The card image was downloaded! Attach it in the X post screen and post.");
-  }
-  function fallbackXPost(canvas, w, text, noteEl){
-    downloadCardPNG(canvas, w);
-    var url = xIntentUrl(text);
-    var win = window.open(url, "_blank", "noopener");
-    if(noteEl){
-      noteEl.textContent = shareNoteText();
-      if(!win){
-        /* ポップアップがブロックされた場合は、案内文の中に投稿画面へのリンクも出す */
-        var a = document.createElement("a");
-        a.href = url; a.target = "_blank"; a.rel = "noopener";
-        a.textContent = L(" Xの投稿画面を開く →", " Open the X post screen →");
-        a.style.color = "var(--orange)"; a.style.fontWeight = "800";
-        noteEl.appendChild(a);
-      }
-      noteEl.hidden = false;
-    }
-  }
-  function shareToXWithImage(w, label, text, noteEl, btn){
-    if(!w) return;
-    if(btn) btn.disabled = true;
-    drawResultCard(w, label).then(function(canvas){
-      canvas.toBlob(function(blob){
-        if(btn) btn.disabled = false;
-        if(!blob){ window.open(xIntentUrl(text), "_blank", "noopener"); return; }
-        var file = null;
-        try { file = new File([blob], "tora-warrior.png", { type: "image/png" }); } catch(e) { file = null; }
-        var canFileShare = !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
-        if(canFileShare){
-          var fullText = text + "\n" + PAGE_URL + " " + (LANG === "en" ? "#TorasBarcodeBattle" : "#とらのバーコードバトル");
-          navigator.share({ files: [file], title: L("とらのバーコードバトル", "Tora's Barcode Battle"), text: fullText }).catch(function(err){
-            if(err && err.name === "AbortError") return; /* 共有シートを閉じただけなら何もしない */
-            fallbackXPost(canvas, w, text, noteEl);
-          });
-        } else {
-          fallbackXPost(canvas, w, text, noteEl);
-        }
-      }, "image/png");
-    }).catch(function(){
-      if(btn) btn.disabled = false;
-      window.open(xIntentUrl(text), "_blank", "noopener");
-    });
   }
   var dailyXBtn = document.getElementById("shareDailyX");
   if(dailyXBtn){
@@ -686,7 +637,7 @@
       var text = dailyXBtn.dataset.shareText || L(
         "今日の戦士は「" + dWarrior.name + "」（" + dWarrior.kind + "・" + dWarrior.job + "／" + dWarrior.rarity + "）でした！アプリの「きょうのせんし」でも会えます。",
         "Today's warrior is \"" + dispName(dWarrior) + "\" (" + KIND_EN[dWarrior.kind] + " / " + RARITY_EN[dWarrior.rarity] + ")! Meet it in the app's Today's Warrior too.");
-      shareToXWithImage(dWarrior, L("きょうのせんし", "Today's Warrior") + " " + dateLabel(new Date()), text, document.getElementById("shareDailyNote"), dailyXBtn);
+      window.open(xIntentUrl(text), "_blank", "noopener");
     });
   }
   var trialXBtn = document.getElementById("shareTrialX");
@@ -697,7 +648,7 @@
       var text = trialXBtn.dataset.shareText || L(
         "お試し召喚で「" + w.name + "」（" + w.kind + "・" + w.job + "／" + w.rarity + "）が出ました！",
         "I summoned \"" + dispName(w) + "\" (" + KIND_EN[w.kind] + " / " + RARITY_EN[w.rarity] + ") in Trial Summon!");
-      shareToXWithImage(w, L("お試し召喚の結果", "Trial Summon Result"), text, document.getElementById("shareTrialNote"), trialXBtn);
+      window.open(xIntentUrl(text), "_blank", "noopener");
     });
   }
 
@@ -919,11 +870,6 @@
         updateTrialShare();
       }
     }
-    /* X画像つきポストのフォールバック案内文を表示中の言語で描き直す */
-    var dn = document.getElementById("shareDailyNote");
-    if(dn && !dn.hidden) dn.textContent = shareNoteText();
-    var tn = document.getElementById("shareTrialNote");
-    if(tn && !tn.hidden) tn.textContent = shareNoteText();
     var bb = document.getElementById("btnBattle");
     if(bb && !bb.disabled) bb.textContent = L("バトル開始！", "Start Battle!");
     var tb = document.getElementById("btnTrialBattle");
