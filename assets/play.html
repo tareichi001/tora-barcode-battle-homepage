@@ -84,11 +84,9 @@
           <div class="share-row">
             <span class="share-label">きょうのせんしをシェア：</span>
             <button type="button" class="btn-share btn-x" id="shareDailyX"><span class="sic" aria-hidden="true">𝕏</span>Xでポスト</button>
-            <button type="button" class="btn-share btn-x" id="shareDailyXImg"><span class="sic" aria-hidden="true">𝕏</span>画像つきでポスト</button>
             <a class="btn-share btn-line" id="shareDailyLine" href="#" target="_blank" rel="noopener"><span class="sic" aria-hidden="true">💬</span>LINEで送る</a>
             <button type="button" class="btn-sub" id="btnCardSaveDaily">結果カードを画像で保存</button>
           </div>
-          <p class="share-note" id="xImgNoteDaily" role="status" hidden></p>
           <div class="archive" id="archive">
             <h4>過去のきょうのせんし（アーカイブ）</h4>
             <div id="archiveList"></div>
@@ -121,12 +119,10 @@
           <div class="share-row" id="trialShare" hidden>
             <span class="share-label">この戦士をシェア：</span>
             <button type="button" class="btn-share btn-x" id="shareTrialX"><span class="sic" aria-hidden="true">𝕏</span>Xでポスト</button>
-            <button type="button" class="btn-share btn-x" id="shareTrialXImg"><span class="sic" aria-hidden="true">𝕏</span>画像つきでポスト</button>
             <a class="btn-share btn-line" id="shareTrialLine" href="#" target="_blank" rel="noopener"><span class="sic" aria-hidden="true">💬</span>LINEで送る</a>
             <button type="button" class="btn-sub" id="btnCardSave">結果カードを画像で保存</button>
             <button type="button" class="btn-sub" id="btnCardShare">画像をシェア</button>
           </div>
-          <p class="share-note" id="xImgNoteTrial" role="status" hidden></p>
           <p class="play-note">出た戦士が気に入ったら、その番号をアプリで入力すれば、同じ戦士を本当に召喚できます。強い戦士が出る番号をさがしてみよう！</p>
         </article>
       </div>
@@ -630,9 +626,7 @@
   });
 
   /* ===== Xへのポスト（きょうのせんし／お試し召喚 共通） =====
-     「Xでポスト」＝投稿画面（intent）を直接開く文字投稿。
-     「画像つきでポスト」＝Xの仕様上、Webから投稿画面へ画像を直接添付できないため、
-     端末に応じて 共有シート／クリップボード／ダウンロード＋投稿画面 の順で画像を渡す */
+     「Xでポスト」＝投稿画面（intent）を直接開く文字投稿 */
   function xIntentUrl(text){
     return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(PAGE_URL) + "&hashtags=" + encodeURIComponent(LANG === "en" ? "TorasBarcodeBattle" : "とらのバーコードバトル");
   }
@@ -658,72 +652,6 @@
     trialXBtn.addEventListener("click", function(){
       if(!lastTrialWarrior) return;
       window.open(xIntentUrl(trialPostText()), "_blank", "noopener");
-    });
-  }
-
-  /* ===== 画像つきでポスト（結果カード画像を添えてXへ） ===== */
-  function showXImgNote(noteEl, msg){
-    if(!noteEl) return;
-    noteEl.textContent = msg;
-    noteEl.hidden = false;
-  }
-  function postToXWithImage(w, label, text, noteEl, btn){
-    if(btn) btn.disabled = true;
-    function done(){ if(btn) btn.disabled = false; }
-    drawResultCard(w, label).then(function(c){
-      c.toBlob(function(b){
-        if(!b){ done(); return; }
-        var file = null;
-        try { file = new File([b], "tora-warrior.png", { type: "image/png" }); } catch(e){ file = null; }
-        /* 1) タッチ端末でWeb Share（ファイル共有）に対応していれば、共有シートからXアプリを選んで画像つき投稿。
-              ※PCのOS共有シートにはXが出てこないことがあるため、PC（マウス操作）では下のクリップボード方式を優先する */
-        var coarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-        if(file && coarsePointer && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })){
-          var shareText = text + "\n" + PAGE_URL + " " + (LANG === "en" ? "#TorasBarcodeBattle" : "#とらのバーコードバトル");
-          navigator.share({ files: [file], title: L("とらのバーコードバトル", "Tora's Barcode Battle"), text: shareText }).then(done, done);
-          return;
-        }
-        /* ダウンロード＋投稿画面（フォールバック共通処理） */
-        function openWithDownload(){
-          downloadCardPNG(c, w);
-          window.open(xIntentUrl(text), "_blank", "noopener");
-          showXImgNote(noteEl, L(
-            "カード画像をダウンロードしました。開いたXの投稿画面で、その画像を添付してポストしてください。",
-            "The card image was downloaded. In the X post screen that opened, attach the image to post it."));
-        }
-        /* 2) 画像のクリップボードコピーが使える環境（PCのChrome/Edge等）→ コピーしてから投稿画面を開く */
-        if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
-          var item = {};
-          item["image/png"] = b;
-          navigator.clipboard.write([new ClipboardItem(item)]).then(function(){
-            done();
-            window.open(xIntentUrl(text), "_blank", "noopener");
-            showXImgNote(noteEl, L(
-              "カード画像をコピーしました！ 開いたXの投稿画面で貼り付け（Ctrl+V）すると、画像が付きます。",
-              "The card image was copied! Paste it (Ctrl+V) in the X post screen that opened to attach the image."));
-          }, function(){
-            done();
-            openWithDownload();
-          });
-          return;
-        }
-        /* 3) どちらも使えない場合はダウンロードして投稿画面を開く */
-        openWithDownload();
-        done();
-      }, "image/png");
-    });
-  }
-  var dailyXImgBtn = document.getElementById("shareDailyXImg");
-  if(dailyXImgBtn){
-    dailyXImgBtn.addEventListener("click", function(){
-      postToXWithImage(dWarrior, L("きょうのせんし", "Today's Warrior") + " " + dateLabel(new Date()), dailyPostText(), document.getElementById("xImgNoteDaily"), dailyXImgBtn);
-    });
-  }
-  var trialXImgBtn = document.getElementById("shareTrialXImg");
-  if(trialXImgBtn){
-    trialXImgBtn.addEventListener("click", function(){
-      if(!lastTrialWarrior) return;
-      postToXWithImage(lastTrialWarrior, L("お試し召喚の結果", "Trial Summon Result"), trialPostText(), document.getElementById("xImgNoteTrial"), trialXImgBtn);
     });
   }
 
