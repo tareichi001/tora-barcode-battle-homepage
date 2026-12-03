@@ -363,14 +363,6 @@
   }
   .btn-summon:hover{background:var(--yellow-deep);}
   .btn-summon:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(185,127,44,.55);}
-  .btn-ghost{
-    font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;
-    background:#fff;color:var(--ink-soft);
-    border:2.5px solid var(--caramel);border-radius:999px;
-    padding:8px 16px;min-height:44px;
-  }
-  .btn-ghost:hover{background:var(--cream);color:var(--ink);}
-
   .wcard{border:3px solid var(--caramel);border-radius:20px;padding:16px;background:var(--paper);}
   .wcard.pop{animation:popIn .45s ease;}
   @keyframes popIn{0%{transform:scale(.93);opacity:0}60%{transform:scale(1.025);opacity:1}100%{transform:scale(1)}}
@@ -588,12 +580,11 @@
             <button type="button" class="btn-summon" id="btnSummon">戦士召喚</button>
           </div>
           <div class="trial-subrow">
-            <button type="button" class="btn-ghost" id="btnRandom">🎲 ランダムな番号で試す</button>
             <span class="trial-hint" id="trialHint">ハイフンが入っていても大丈夫です。12桁の番号は、先頭に0を足して13桁として判定します。</span>
           </div>
           <p class="trial-error" id="trialError" role="alert" hidden></p>
           <div class="trial-result" id="trialResult" aria-live="polite">
-            <div class="trial-empty">番号を入れて「戦士召喚」を押すと、ここに戦士があらわれます。<br>手元に商品がないときは、ランダムな番号でも遊べます。</div>
+            <div class="trial-empty">番号を入れて「戦士召喚」を押すと、ここに戦士があらわれます。</div>
           </div>
           <p class="play-note">出た戦士が気に入ったら、その番号をアプリで入力すれば、同じ戦士を本当に召喚できます。強い戦士が出る番号をさがしてみよう！</p>
         </article>
@@ -1026,14 +1017,6 @@
     if(d.length === 13 || d.length === 8){
       input.classList.add((d.length === 13 ? ean13CheckOk(d) : ean8CheckOk(d)) ? "ok" : "ng");
     }
-  });
-  document.getElementById("btnRandom").addEventListener("click", function(){
-    var digits = "490", i, sum = 0;
-    for(i = 0; i < 9; i++) digits += Math.floor(Math.random() * 10);
-    for(i = 0; i < 12; i++) sum += Number(digits[i]) * (i % 2 === 0 ? 1 : 3);
-    var code = digits + String((10 - (sum % 10)) % 10);
-    input.value = code;
-    summon(code);
   });
   document.getElementById("btnDailyTry").addEventListener("click", function(){
     input.value = dCode;
