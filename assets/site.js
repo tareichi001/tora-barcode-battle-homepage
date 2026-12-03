@@ -55,6 +55,7 @@
     "きょうのせんしをシェア：": "Share today's warrior:",
     "この戦士をシェア：": "Share this warrior:",
     "𝕏Xでポスト": "<span class=\"sic\" aria-hidden=\"true\">𝕏</span>Post on X",
+    "𝕏Xでポスト（画像つき）": "<span class=\"sic\" aria-hidden=\"true\">𝕏</span>Post on X (with image)",
     "💬LINEで送る": "<span class=\"sic\" aria-hidden=\"true\">💬</span>Send via LINE",
     "結果カードを画像で保存": "Save Result Card as Image",
     "画像をシェア": "Share Image",
@@ -224,7 +225,7 @@
     "ページを見る →": "View page →",
     "→ 今日の戦士は「あそべるコーナー」でも見られます": "→ See today's warrior in the Play Corner",
   };
-  var SKIP_IDS = { dailyDate:1, toraBubble:1, trialBubble:1, trialError:1, battleResult:1, battleLog:1, archiveList:1, dailyWarrior:1, langToggle:1, btnBattle:1 };
+  var SKIP_IDS = { dailyDate:1, toraBubble:1, trialBubble:1, trialError:1, battleResult:1, battleLog:1, archiveList:1, dailyWarrior:1, langToggle:1, btnBattle:1, shareDailyNote:1, shareTrialNote:1 };
   function depthOf(el){ var d = 0; while(el.parentElement){ d++; el = el.parentElement; } return d; }
   function applyLang(lang){
     var all = document.querySelectorAll("body *");
