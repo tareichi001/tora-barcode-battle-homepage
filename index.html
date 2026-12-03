@@ -859,7 +859,7 @@
     { kind:"モンスター型", list:[["🐉","ドラゴン"],["👹","オニ"],["💀","スケルトン"],["👾","スライム"],["🦖","キョウリュウ"],["👻","ユウレイ"],["🤖","ロボット"],["👽","エイリアン"],["🎃","カボチャ魔人"],["🕷️","クモ"],["🦂","サソリ"],["🐙","オクトパス"]] }
   ];
   var SKILLS = [
-    { id:"magic",  name:"攻撃魔法", desc:"防御を半分だけ効かせて大ダメージ" },
+    { id:"magic",  name:"攻撃魔法", desc:"防御を半減させて大ダメージ" },
     { id:"crit",   name:"必殺技",   desc:"通常の約2.4倍の強烈な一撃" },
     { id:"heal",   name:"回復",     desc:"自分の体力を回復する" },
     { id:"buff",   name:"バフ",     desc:"自分の攻撃力と防御力が6ターン上がる" },
@@ -931,11 +931,8 @@
     var rows = [["体力",w.hp],["攻撃力",w.atk],["防御力",w.def],["能力",w.abl]].map(function(p){
       return '<li><span>' + p[0] + '</span><span class="bar"><i style="width:' + Math.round(p[1]/99999*100) + '%"></i></span><span class="val">' + fmt(p[1]) + '</span></li>';
     }).join("");
-    var hit = (88 + w.abl / 99999 * 10).toFixed(1);
-    var nameHTML = trial ? w.name : w.emoji + " " + w.name;
-    var tailRows = trial ? ''
-      : '<li class="total"><span>合計</span><span></span><span class="val">' + fmt(w.total) + '</span></li>'
-      + '<li class="hit"><span>命中率</span><span></span><span class="val">' + hit + '%</span></li>';
+    var nameHTML = w.name;
+    var tailRows = '';
     return '<div class="wcard pop">'
       + '<div class="wcard-head"><div class="wcard-visual">' + visual + '</div>'
       + '<div><div class="wcard-name">' + nameHTML + '</div>'
