@@ -55,6 +55,7 @@
     "きょうのせんしをシェア：": "Share today's warrior:",
     "この戦士をシェア：": "Share this warrior:",
     "𝕏Xでポスト": "<span class=\"sic\" aria-hidden=\"true\">𝕏</span>Post on X",
+    "𝕏画像つきでポスト": "<span class=\"sic\" aria-hidden=\"true\">𝕏</span>Post with Image",
     "💬LINEで送る": "<span class=\"sic\" aria-hidden=\"true\">💬</span>Send via LINE",
     "結果カードを画像で保存": "Save Result Card as Image",
     "画像をシェア": "Share Image",
