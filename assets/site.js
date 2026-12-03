@@ -30,6 +30,8 @@
     "ボックス 最大200体": "Box: up to 200",
     "5言語対応": "5 Languages",
     "2026年12月3日": "Dec 3, 2026",
+    "このサイトでは、アクセス解析のためにGoogleアナリティクスを使用しています。データは匿名で収集されており、個人を特定するものではありません。": "This site uses Google Analytics for access analysis. Data is collected anonymously and does not identify individuals.",
+    "アプリを更新しました（v0.9.29）。スキルの説明文を分かりやすくしました。戦士カードを共有するときに、ハッシュタグと公式ホームページのURLが本文に入るようになりました。": "<strong>The app has been updated (v0.9.29).</strong> Skill descriptions are now easier to understand. When you share a warrior card, a hashtag and the official website URL are now included in the post text.",
     "2026年12月2日": "Dec 2, 2026",
     "2026年12月1日": "Dec 1, 2026",
     "公式ホームページを強化しました。お試し召喚の戦士ときょうのせんしで戦える「お試しバトル」、結果カードの画像保存、過去のきょうのせんし（アーカイブ）、攻略コラム、英語表示を追加しました。": "<strong>The official site got an upgrade.</strong> We added a Trial Battle (your trial-summon warrior vs. today's warrior), result-card image saving, a Today's Warrior archive, a tips column, and English display.",

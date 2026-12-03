@@ -552,6 +552,7 @@
   footer .flinks{margin-top:8px;font-size:14px;font-weight:700;}
   footer .flinks a{color:var(--orange);}
   footer .fcopy{margin-top:10px;font-size:12.5px;color:var(--ink-soft);}
+  footer .ga-note{max-width:720px;margin:10px auto 0;font-size:12px;color:var(--ink-soft);font-weight:500;line-height:1.7;}
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
