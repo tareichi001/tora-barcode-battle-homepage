@@ -587,7 +587,6 @@ window.SITE_ANALYTICS_ID = "";
   .arch-row .adate{font-weight:800;font-size:12.5px;color:var(--orange);white-space:nowrap;line-height:1.4;}
   .arch-row .aname{font-weight:800;font-size:14px;flex:1;min-width:0;line-height:1.4;}
   .arch-row .aname small{display:block;color:var(--ink-soft);font-weight:700;font-size:11.5px;}
-  .arch-row .acode{font-size:11.5px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap;}
   .arch-row .btn-copy{min-height:36px;padding:4px 12px;font-size:12.5px;white-space:nowrap;}
   @media (max-width:480px){ .arch-row{flex-wrap:wrap;} }
 
@@ -612,6 +611,8 @@ window.SITE_ANALYTICS_ID = "";
   .battle-log li{border-bottom:1px dashed #EAD9A8;padding:3px 0;}
   .battle-log li:last-child{border-bottom:none;}
   .battle-log li.sys{font-weight:800;color:var(--orange);}
+  .battle-log li.appear{animation:logIn .35s ease;}
+  @keyframes logIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
   .battle-log:empty{display:none;}
 
   /* ---------- column ---------- */
@@ -647,6 +648,7 @@ window.SITE_ANALYTICS_ID = "";
     .wcard.pop{animation:none;}
     .summoning img{animation:none;}
     .trial-row input.shake{animation:none;}
+    .battle-log li.appear{animation:none;}
   }
 </style>
 </head>
@@ -800,7 +802,7 @@ window.SITE_ANALYTICS_ID = "";
           <div class="archive" id="archive">
             <h4>過去のきょうのせんし（アーカイブ）</h4>
             <div id="archiveList"></div>
-            <p class="play-note">過去7日分のバーコードと戦士です。気になる日があれば「お試し召喚」でそのまま呼び出せます。</p>
+            <p class="play-note">過去3日分の戦士です。気になる日があれば「お試し召喚」でそのまま呼び出せます。</p>
           </div>
         </article>
 
@@ -1525,18 +1527,17 @@ window.SITE_ANALYTICS_ID = "";
     setShare(document.getElementById("shareTrialX"), document.getElementById("shareTrialLine"), t);
   }
 
-  /* ===== きょうのせんし アーカイブ（過去7日分） ===== */
+  /* ===== きょうのせんし アーカイブ（過去3日分・バーコード番号は非表示） ===== */
   function renderArchive(){
     var box = document.getElementById("archiveList");
     if(!box) return;
     var html = "";
-    for(var i = 1; i <= 7; i++){
+    for(var i = 1; i <= 3; i++){
       var d = new Date(); d.setDate(d.getDate() - i);
       var code = dailyCodeFor(d);
       var w = createWarrior(code);
       html += '<div class="arch-row"><span class="adate">' + dateLabel(d) + '</span>'
         + '<span class="aname">' + w.name + '<small>' + kindName(w) + '・' + w.job + '／' + rarityName(w) + '</small></span>'
-        + '<span class="acode">' + code + '</span>'
         + '<button type="button" class="btn-copy" data-arch-code="' + code + '">' + L("お試し召喚", "Summon") + '</button></div>';
     }
     box.innerHTML = html;
@@ -1781,42 +1782,48 @@ window.SITE_ANALYTICS_ID = "";
       document.getElementById("trial").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       return;
     }
-    if(battleTimer){ clearInterval(battleTimer); battleTimer = null; }
+    if(battleTimer){ clearTimeout(battleTimer); battleTimer = null; }
     renderBattleSides();
     resEl.hidden = true;
     logEl.innerHTML = "";
     var sim = simulateBattle(lastTrialWarrior, dWarrior);
     btn.disabled = true;
     btn.textContent = L("たいせん中…", "Battling...");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var STEP_MS = reduceMotion ? 550 : 1100;
     var i = 0;
+    function finishBattle(){
+      battleTimer = null;
+      btn.disabled = false;
+      btn.textContent = L("もう一度バトル！", "Battle Again!");
+      resEl.hidden = false;
+      if(sim.winner === lastTrialWarrior){
+        resEl.textContent = L("🏆 あなたの戦士「" + lastTrialWarrior.name + "」の勝ち！", "🏆 Your warrior " + lastTrialWarrior.name + " wins!");
+      } else {
+        resEl.textContent = L("きょうのせんし「" + dWarrior.name + "」の勝ち！ 明日の戦士にも挑戦してね。", "Today's warrior " + dWarrior.name + " wins! Come back and challenge tomorrow's warrior too.");
+      }
+    }
     function showStep(){
-      if(i >= sim.steps.length) return;
+      battleTimer = null;
+      if(i >= sim.steps.length){ finishBattle(); return; }
       var s = sim.steps[i];
       var li = document.createElement("li");
       li.textContent = s.text;
       if(s.sys) li.className = "sys";
+      if(!reduceMotion) li.classList.add("appear");
       logEl.appendChild(li);
       logEl.scrollTop = logEl.scrollHeight;
       setHP("A", s.hpA, lastTrialWarrior.hp);
       setHP("B", s.hpB, dWarrior.hp);
       i++;
       if(i >= sim.steps.length){
-        if(battleTimer){ clearInterval(battleTimer); battleTimer = null; }
-        btn.disabled = false;
-        btn.textContent = L("もう一度バトル！", "Battle Again!");
-        resEl.hidden = false;
-        if(sim.winner === lastTrialWarrior){
-          resEl.textContent = L("🏆 あなたの戦士「" + lastTrialWarrior.name + "」の勝ち！", "🏆 Your warrior " + lastTrialWarrior.name + " wins!");
-        } else {
-          resEl.textContent = L("きょうのせんし「" + dWarrior.name + "」の勝ち！ 明日の戦士にも挑戦してね。", "Today's warrior " + dWarrior.name + " wins! Come back and challenge tomorrow's warrior too.");
-        }
+        /* 最後の一行を読めるよう、少し間をおいてから結果を表示する */
+        battleTimer = setTimeout(finishBattle, 750);
+      } else {
+        battleTimer = setTimeout(showStep, STEP_MS);
       }
     }
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-      while(i < sim.steps.length) showStep();
-    } else {
-      battleTimer = setInterval(showStep, 620);
-    }
+    battleTimer = setTimeout(showStep, 650);
   });
   renderBattleSides();
 
@@ -1901,7 +1908,7 @@ window.SITE_ANALYTICS_ID = "";
     "結果カードを画像で保存": "Save Result Card as Image",
     "画像をシェア": "Share Image",
     "過去のきょうのせんし（アーカイブ）": "Past Warriors of the Day (Archive)",
-    "過去7日分のバーコードと戦士です。気になる日があれば「お試し召喚」でそのまま呼び出せます。": "Barcodes and warriors from the past 7 days. See one you like? Summon it right away with Trial Summon.",
+    "過去3日分の戦士です。気になる日があれば「お試し召喚」でそのまま呼び出せます。": "Warriors from the past 3 days. See one you like? Summon it right away with Trial Summon.",
     "バーコード番号（13桁・8桁）": "Barcode number (13 or 8 digits)",
     "戦士召喚": "Summon Warrior",
     "ハイフンが入っていても大丈夫です。12桁の番号は、先頭に0を足して13桁として判定します。": "Hyphens are OK. A 12-digit number is treated as 13 digits with a 0 added at the front.",
