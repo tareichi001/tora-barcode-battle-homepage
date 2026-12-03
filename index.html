@@ -89,7 +89,7 @@
     {
       "@type": "Question",
       "name": "ホームページでも戦士を召喚できますか？",
-      "acceptedAnswer": { "@type": "Answer", "text": "はい。この公式サイトの「お試し召喚」では、手元の商品のバーコード番号を入力すると、ゲーム本体と同じ仕組みで戦士がその場で表示されます。「きょうのせんし」では、その日のバーコードと戦士を毎日確認できます。気に入った番号は、アプリで入力すれば同じ戦士を召喚できます。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "はい。この公式サイトの「お試し召喚」では、手元の商品のバーコード番号を入力すると、ゲーム本体と同じ仕組みで戦士がその場で表示されます。「きょうのせんし」では、その日の戦士を毎日確認できます。気に入った番号は、アプリで入力すれば同じ戦士を召喚できます。" }
     }
   ]
 }
@@ -614,6 +614,12 @@ window.SITE_ANALYTICS_ID = "";
   .battle-log li.appear{animation:logIn .35s ease;}
   @keyframes logIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
   .battle-log:empty{display:none;}
+  .vs-row{position:relative;}
+  /* アプリと同じ「けっちゃく！」スタンプ（赤枠・-8度・拡大からドンと押される） */
+  .battle-stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg) scale(3);white-space:nowrap;border:5px solid #E03131;color:#E03131;background:rgba(255,255,255,.88);border-radius:16px;padding:6px 26px;font-size:36px;font-weight:800;letter-spacing:.1em;z-index:5;opacity:0;pointer-events:none;}
+  .battle-stamp.show{animation:stampIn 1.5s ease both;}
+  @keyframes stampIn{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(3)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+  @media (max-width:480px){ .battle-stamp{font-size:29px;padding:5px 20px;} }
 
   /* ---------- column ---------- */
   .column-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;}
@@ -649,6 +655,7 @@ window.SITE_ANALYTICS_ID = "";
     .summoning img{animation:none;}
     .trial-row input.shake{animation:none;}
     .battle-log li.appear{animation:none;}
+    .battle-stamp.show{animation:none;opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1);}
   }
 </style>
 </head>
@@ -779,18 +786,10 @@ window.SITE_ANALYTICS_ID = "";
           <h3 class="play-title"><span aria-hidden="true">🎁</span>きょうのせんし</h3>
           <p class="play-date" id="dailyDate">読み込み中…</p>
           <div id="dailyWarrior"></div>
-          <div class="barcode-box">
-            <div class="bars" id="dailyBars" aria-hidden="true"></div>
-            <div class="barcode-num" id="dailyCodeNum"></div>
-            <div class="barcode-tools">
-              <button type="button" class="btn-copy" id="btnCopyDaily">番号をコピー</button>
-              <span class="copy-msg" id="copyMsg" aria-live="polite"></span>
-            </div>
-          </div>
-          <p class="play-note">上の番号が、今日のバーコードです。アプリの「🎁 きょうのせんし」から、またはスキャン画面で番号を入力して、この戦士をそのまま召喚できます。戦士は毎日0時に切り替わります。</p>
-          <p class="play-disclaimer">※きょうのバーコードはランダムに生成したものです。実在の商品のバーコードと番号が一致する場合がありますが、実在の商品・企業・団体とは一切関係ありません。</p>
+          <p class="play-note">この戦士は、アプリの「🎁 きょうのせんし」からそのまま召喚できます。戦士は毎日0時に切り替わります。</p>
+          <p class="play-disclaimer">※きょうのせんしは、ランダムに決まる日替わりの戦士です。実在の商品・企業・団体とは一切関係ありません。</p>
           <div class="play-actions">
-            <button type="button" class="btn-sub" id="btnDailyTry">この番号で お試し召喚する</button>
+            <button type="button" class="btn-sub" id="btnDailyTry">この戦士で お試し召喚する</button>
             <a class="btn-play small" href="https://play.google.com/store/apps/details?id=jp.tora.barcodebattle&amp;hl=ja" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span>Google Play で入手</a>
           </div>
           <div class="share-row">
@@ -842,6 +841,7 @@ window.SITE_ANALYTICS_ID = "";
           <div class="vs-side" id="vsA"></div>
           <div class="vs-mark" aria-hidden="true">VS</div>
           <div class="vs-side" id="vsB"></div>
+          <div class="battle-stamp" id="battleStamp" aria-hidden="true">けっちゃく！</div>
         </div>
         <div class="play-actions" style="justify-content:center;">
           <button type="button" class="btn-summon" id="btnBattle">バトル開始！</button>
@@ -1164,7 +1164,7 @@ window.SITE_ANALYTICS_ID = "";
         </article>
         <article class="card faq">
           <h3><span class="qmark" aria-hidden="true">Q</span>ホームページでも戦士を召喚できますか？</h3>
-          <p>はい。この公式サイトの<strong>「お試し召喚」</strong>では、手元の商品のバーコード番号を入力すると、ゲーム本体と同じ仕組みで戦士がその場で表示されます。<strong>「きょうのせんし」</strong>では、その日のバーコードと戦士を毎日確認できます。気に入った番号は、アプリで入力すれば同じ戦士を召喚できます。</p>
+          <p>はい。この公式サイトの<strong>「お試し召喚」</strong>では、手元の商品のバーコード番号を入力すると、ゲーム本体と同じ仕組みで戦士がその場で表示されます。<strong>「きょうのせんし」</strong>では、その日の戦士を毎日確認できます。気に入った番号は、アプリで入力すれば同じ戦士を召喚できます。</p>
         </article>
       </div>
     </div>
@@ -1400,23 +1400,9 @@ window.SITE_ANALYTICS_ID = "";
       + '<ul class="wstats">' + rows + tailRows
       + '</ul></div>';
   }
-  function barsHTML(code){
-    var s = "", i, d;
-    for(i = 0; i < code.length * 3; i++){
-      d = (+code[i % code.length]) + Math.floor(i / code.length);
-      s += '<i style="width:' + ((d % 3) + 1) + 'px"></i>';
-    }
-    return s;
-  }
-  function barcodeBoxHTML(code){
-    return '<div class="barcode-box"><div class="bars" aria-hidden="true">' + barsHTML(code) + '</div><div class="barcode-num">' + code + '</div></div>';
-  }
-
   /* ===== きょうのせんし ===== */
   var dCode = dailyCode();
   var dWarrior = createWarrior(dCode);
-  document.getElementById("dailyBars").innerHTML = barsHTML(dCode);
-  document.getElementById("dailyCodeNum").textContent = dCode;
   var PAGE_URL = "https://tareichi001.github.io/tora-barcode-battle-homepage/";
   function setShare(xEl, lineEl, text){
     if(xEl) xEl.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(PAGE_URL) + "&hashtags=" + encodeURIComponent("とらのバーコードバトル");
@@ -1435,18 +1421,11 @@ window.SITE_ANALYTICS_ID = "";
     document.getElementById("dailyDate").textContent = dateLabel(new Date()) + L("の戦士", "'s Warrior");
     document.getElementById("dailyWarrior").innerHTML = warriorHTML(dWarrior);
     var dailyShareText = L(
-      "今日の戦士は「" + dWarrior.name + "」（" + dWarrior.kind + "・" + dWarrior.job + "／" + dWarrior.rarity + "）でした！バーコード番号 " + dCode + " でアプリでも召喚できます。",
-      "Today's warrior is \"" + dWarrior.name + "\" (" + KIND_EN[dWarrior.kind] + " / " + RARITY_EN[dWarrior.rarity] + ")! Summon it in the app with barcode " + dCode + ".");
+      "今日の戦士は「" + dWarrior.name + "」（" + dWarrior.kind + "・" + dWarrior.job + "／" + dWarrior.rarity + "）でした！アプリの「きょうのせんし」でも会えます。",
+      "Today's warrior is \"" + dWarrior.name + "\" (" + KIND_EN[dWarrior.kind] + " / " + RARITY_EN[dWarrior.rarity] + ")! Meet it in the app's Today's Warrior too.");
     setShare(document.getElementById("shareDailyX"), document.getElementById("shareDailyLine"), dailyShareText);
   }
   renderDaily();
-  var copyMsg = document.getElementById("copyMsg");
-  document.getElementById("btnCopyDaily").addEventListener("click", function(){
-    function done(){ copyMsg.textContent = "コピーしました！"; setTimeout(function(){ copyMsg.textContent = ""; }, 2600); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(dCode).then(done, function(){ copyMsg.textContent = "番号：" + dCode; });
-    } else { copyMsg.textContent = "番号：" + dCode; }
-  });
 
   /* ===== お試し召喚 ===== */
   var input = document.getElementById("trialInput");
@@ -1489,7 +1468,7 @@ window.SITE_ANALYTICS_ID = "";
     if(summonTimer) clearTimeout(summonTimer);
     summonTimer = setTimeout(function(){
       lastTrialWarrior = w;
-      resultEl.innerHTML = warriorHTML(w, true) + barcodeBoxHTML(w.code);
+      resultEl.innerHTML = warriorHTML(w, true);
       renderBattleSides();
       var shareBox = document.getElementById("trialShare");
       if(shareBox){
@@ -1522,8 +1501,8 @@ window.SITE_ANALYTICS_ID = "";
     if(!lastTrialWarrior) return;
     var w = lastTrialWarrior;
     var t = L(
-      "お試し召喚で「" + w.name + "」（" + w.kind + "・" + w.job + "／" + w.rarity + "）が出ました！バーコード番号 " + w.code,
-      "I summoned \"" + w.name + "\" (" + KIND_EN[w.kind] + " / " + RARITY_EN[w.rarity] + ") in Trial Summon! Barcode: " + w.code);
+      "お試し召喚で「" + w.name + "」（" + w.kind + "・" + w.job + "／" + w.rarity + "）が出ました！",
+      "I summoned \"" + w.name + "\" (" + KIND_EN[w.kind] + " / " + RARITY_EN[w.rarity] + ") in Trial Summon!");
     setShare(document.getElementById("shareTrialX"), document.getElementById("shareTrialLine"), t);
   }
 
@@ -1597,11 +1576,6 @@ window.SITE_ANALYTICS_ID = "";
       x.restore();
       x.strokeStyle = "#D9A441"; x.lineWidth = 5; x.setLineDash([10, 8]);
       x.beginPath(); x.arc(220, 320, 138, 0, 7); x.stroke(); x.setLineDash([]);
-      x.textAlign = "center";
-      x.fillStyle = "#7A5B3A"; x.font = "700 21px " + F;
-      x.fillText(L("バーコード番号", "Barcode"), 220, 506);
-      x.fillStyle = "#4A3220"; x.font = "800 31px " + F;
-      x.fillText(w.code, 220, 544);
       x.textAlign = "left";
       x.fillStyle = "#4A3220"; x.font = "800 62px " + F;
       x.fillText(w.name, 420, 238);
@@ -1635,7 +1609,7 @@ window.SITE_ANALYTICS_ID = "";
       if(!b) return;
       var url = URL.createObjectURL(b);
       var a = document.createElement("a");
-      a.href = url; a.download = "tora-warrior-" + w.code + ".png";
+      a.href = url; a.download = "tora-warrior.png";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
     }, "image/png");
@@ -1648,7 +1622,7 @@ window.SITE_ANALYTICS_ID = "";
       c.toBlob(function(b){
         if(!b) return;
         var file = null;
-        try { file = new File([b], "tora-warrior-" + w.code + ".png", { type: "image/png" }); } catch(e) { file = null; }
+        try { file = new File([b], "tora-warrior.png", { type: "image/png" }); } catch(e) { file = null; }
         if(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })){
           navigator.share({ files: [file], title: L("とらのバーコードバトル", "Tora's Barcode Battle"), text: L("お試し召喚で「" + w.name + "」が出ました！", "I summoned " + w.name + " in Trial Summon!") }).catch(function(){});
         } else {
@@ -1784,6 +1758,8 @@ window.SITE_ANALYTICS_ID = "";
     }
     if(battleTimer){ clearTimeout(battleTimer); battleTimer = null; }
     renderBattleSides();
+    var stampEl = document.getElementById("battleStamp");
+    stampEl.classList.remove("show");
     resEl.hidden = true;
     logEl.innerHTML = "";
     var sim = simulateBattle(lastTrialWarrior, dWarrior);
@@ -1796,6 +1772,11 @@ window.SITE_ANALYTICS_ID = "";
       battleTimer = null;
       btn.disabled = false;
       btn.textContent = L("もう一度バトル！", "Battle Again!");
+      /* 決着したらアプリと同じ「けっちゃく！」スタンプを押す */
+      stampEl.textContent = L("けっちゃく！", "Finished!");
+      stampEl.classList.remove("show");
+      void stampEl.offsetWidth;
+      stampEl.classList.add("show");
       resEl.hidden = false;
       if(sim.winner === lastTrialWarrior){
         resEl.textContent = L("🏆 あなたの戦士「" + lastTrialWarrior.name + "」の勝ち！", "🏆 Your warrior " + lastTrialWarrior.name + " wins!");
@@ -1833,10 +1814,12 @@ window.SITE_ANALYTICS_ID = "";
     renderDaily();
     renderArchive();
     renderBattleSides();
+    var stEl = document.getElementById("battleStamp");
+    if(stEl && stEl.classList.contains("show")) stEl.textContent = L("けっちゃく！", "Finished!");
     if(lastTrialWarrior){
       var shareBox = document.getElementById("trialShare");
       if(shareBox && !shareBox.hidden){
-        resultEl.innerHTML = warriorHTML(lastTrialWarrior, true) + barcodeBoxHTML(lastTrialWarrior.code);
+        resultEl.innerHTML = warriorHTML(lastTrialWarrior, true);
         updateTrialShare();
       }
     }
@@ -1896,10 +1879,9 @@ window.SITE_ANALYTICS_ID = "";
     "🎁きょうのせんし": "<span aria-hidden=\"true\">🎁</span>Today's Warrior",
     "🔮お試し召喚": "<span aria-hidden=\"true\">🔮</span>Trial Summon",
     "⚔️お試しバトル": "<span aria-hidden=\"true\">⚔️</span>Trial Battle",
-    "上の番号が、今日のバーコードです。アプリの「🎁 きょうのせんし」から、またはスキャン画面で番号を入力して、この戦士をそのまま召喚できます。戦士は毎日0時に切り替わります。": "The number above is today's barcode. Summon this very warrior in the app from \"Today's Warrior,\" or by typing the number on the scan screen. The warrior changes every day at midnight.",
-    "※きょうのバーコードはランダムに生成したものです。実在の商品のバーコードと番号が一致する場合がありますが、実在の商品・企業・団体とは一切関係ありません。": "Note: Today's barcode is randomly generated. It may coincidentally match a real product's barcode, but it has no connection to any real product, company, or organization.",
-    "番号をコピー": "Copy Number",
-    "この番号で お試し召喚する": "Summon with This Number",
+    "この戦士は、アプリの「🎁 きょうのせんし」からそのまま召喚できます。戦士は毎日0時に切り替わります。": "You can summon this very warrior in the app from \"Today's Warrior.\" The warrior changes every day at midnight.",
+    "※きょうのせんしは、ランダムに決まる日替わりの戦士です。実在の商品・企業・団体とは一切関係ありません。": "Note: Today's warrior is chosen at random each day. It has no connection to any real product, company, or organization.",
+    "この戦士で お試し召喚する": "Summon This Warrior",
     "Google Play で入手": "Get it on Google Play",
     "きょうのせんしをシェア：": "Share today's warrior:",
     "この戦士をシェア：": "Share this warrior:",
@@ -2044,7 +2026,7 @@ window.SITE_ANALYTICS_ID = "";
     "同じバーコードからは、いつも同じ戦士が同じパラメーターで召喚されます。だからこそ、強い戦士が出るバーコードを見つけることが、このゲームの一番の楽しみです。": "The same barcode <strong>always summons the same warrior with the same stats</strong>. That's why finding barcodes that bring out strong warriors is the game's greatest joy.",
     "召喚できる戦士は全36種で、レア度はノーマルからレジェンドまで5段階あります。集めた戦士はボックスに最大200体まで保存でき、召喚した戦士は「せんしずかん」に登録されます。": "There are <strong>36 warriors</strong> to summon, across 5 rarities from Normal to Legend. Collected warriors can be stored in the box, up to <strong>200</strong>, and summoned warriors are registered in the Warrior Gallery.",
     "はい。1台のスマホを渡し合う2人たいせんと、部屋番号やクイックマッチで離れた友達と戦うネットたいせんがあります。ひとりで遊べるストーリー（全7話＋エンディング）、CPUたいせん、エンドレスの「どこまでモード」も搭載しています。たいせんはオートで20〜30秒で決着します。": "Yes. There's <strong>2P Battle</strong> on one phone passed back and forth, and <strong>Online Battle</strong> with room numbers or quick match for faraway friends. Solo players get Story (7 episodes + ending), CPU Battle, and the endless Endless Mode. Battles are automatic and finish in 20-30 seconds.",
-    "はい。この公式サイトの「お試し召喚」では、手元の商品のバーコード番号を入力すると、ゲーム本体と同じ仕組みで戦士がその場で表示されます。「きょうのせんし」では、その日のバーコードと戦士を毎日確認できます。気に入った番号は、アプリで入力すれば同じ戦士を召喚できます。": "Yes. With <strong>Trial Summon</strong> on this site, enter a product's barcode number and a warrior appears on the spot, using the same rules as the game. With <strong>Today's Warrior</strong> you can check each day's barcode and warrior. Find a number you like, and you can summon the same warrior in the app.",
+    "はい。この公式サイトの「お試し召喚」では、手元の商品のバーコード番号を入力すると、ゲーム本体と同じ仕組みで戦士がその場で表示されます。「きょうのせんし」では、その日の戦士を毎日確認できます。気に入った番号は、アプリで入力すれば同じ戦士を召喚できます。": "Yes. With <strong>Trial Summon</strong> on this site, enter a product's barcode number and a warrior appears on the spot, using the same rules as the game. With <strong>Today's Warrior</strong> you can check each day's warrior. Find a number you like, and you can summon the same warrior in the app.",
     "チラシを印刷する": "Print a Flyer",
     "A4サイズのチラシです。印刷して、みんなにバーコード探しを広めよう。下のボタンから印刷画面を開いて、PDFに保存もできます。": "An A4 flyer. Print it and spread the joy of barcode hunting. Open the print dialog from the button below — you can also save it as a PDF.",
     "🖨️ チラシを印刷 / PDFで保存": "🖨️ Print Flyer / Save as PDF",
@@ -2060,7 +2042,7 @@ window.SITE_ANALYTICS_ID = "";
     "Google Play ストアページ": "Google Play Store page",
     "とらのバーコードバトル無料 ／ Android対応 ・ バーコードをスキャンして戦士を召喚！": "Tora's Barcode Battle<small>Free / Android — Scan barcodes to summon warriors!</small>"
   };
-  var SKIP_IDS = { dailyDate:1, toraBubble:1, trialBubble:1, trialError:1, copyMsg:1, battleResult:1, battleLog:1, archiveList:1, dailyWarrior:1, langToggle:1, btnBattle:1, dailyCodeNum:1, dailyBars:1 };
+  var SKIP_IDS = { dailyDate:1, toraBubble:1, trialBubble:1, trialError:1, battleResult:1, battleLog:1, archiveList:1, dailyWarrior:1, langToggle:1, btnBattle:1 };
   function depthOf(el){ var d = 0; while(el.parentElement){ d++; el = el.parentElement; } return d; }
   function applyLang(lang){
     var all = document.querySelectorAll("body *");
