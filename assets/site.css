@@ -779,3 +779,53 @@
   .color-card h3{font-size:18px;font-weight:800;padding:14px 18px 0;}
   .color-card p{font-size:13.5px;color:var(--ink-soft);font-weight:500;padding:4px 18px 16px;}
   @media (max-width:760px){ .goods-colors{grid-template-columns:1fr;} .goods-body{padding:20px 18px;} }
+
+  /* ================================================================
+     v4 スマホの窮屈さ対策（スマホ縦画面だけに効かせる）
+     1. 枠と余白をゆるめる：カードの枠を細く・影を薄く、左右余白を広げる
+     2. ヒーローをコンパクトに：とらを小さく、バッジを1行に、ボタンも小さく
+     3. 上下のバーをすっきり：メニューをハンバーガーに、下の固定バーは出さない
+     ================================================================ */
+  .nav-toggle{display:none;}
+  .nav-links{display:contents;}
+  @media screen and (max-width:760px){
+    .wrap{padding:0 16px;}
+    section{padding:34px 0 4px;}
+    .sec-head{margin-bottom:18px;}
+    .sec-title{font-size:21px;padding:6px 18px;border-width:2.5px;box-shadow:0 3px 0 rgba(185,127,44,.18);}
+    .card{border-width:2.5px;border-radius:20px;box-shadow:0 3px 0 rgba(185,127,44,.18);}
+    .hero{padding:20px 0 0;}
+    .hero-logo{width:min(360px,88%);}
+    .hero-catch{font-size:18px;margin-top:12px;}
+    .hero-sub{font-size:13.5px;margin-top:8px;}
+    .tora-box{width:min(170px,50vw);}
+    .bubble{font-size:13px;padding:5px 11px;}
+    .cta-row{margin:14px 0 4px;}
+    .btn-play{font-size:17px;padding:12px 22px;min-height:48px;border-width:3px;box-shadow:0 3px 0 rgba(185,127,44,.55);}
+    .hero-badges{margin:10px 0 18px;gap:6px;}
+    .hero-badges span{font-size:11.5px;padding:3px 9px;border-width:2px;}
+    .barcode-band{height:30px;}
+    .step,.mode,.char,.column-card{padding:16px 14px;}
+    .play-box,.battle-card,.dl-card,.flyer-sheet,.article-card,.rarity{padding:18px 14px;}
+    .goods-body{padding:18px 14px;}
+    .news-item{padding:12px 14px;gap:10px;}
+    .sticky-bar{display:none !important;}
+    /* ハンバーガーメニュー：閉じているときは1行だけ */
+    .nav-toggle{
+      display:inline-flex;align-items:center;gap:6px;
+      font:inherit;font-weight:800;font-size:14px;cursor:pointer;
+      background:#fff;color:var(--ink-soft);
+      border:2.5px solid var(--caramel);border-radius:999px;
+      padding:6px 12px;min-height:36px;white-space:nowrap;flex:0 0 auto;
+    }
+    .nav-toggle:hover{background:var(--cream-2);color:var(--ink);}
+    .nav-links{display:none;}
+    .topnav.open .nav-links{display:flex;flex-wrap:wrap;flex-basis:100%;order:4;gap:4px;padding:6px 0 4px;}
+    .topnav .wrap{flex-wrap:wrap;overflow-x:visible;}
+    .topnav a.nav-dl{font-size:13px;padding:6px 10px;min-height:32px;}
+    .lang-btn{font-size:12.5px;padding:5px 10px;min-height:32px;}
+  }
+  @media screen and (max-width:400px){
+    .hero-catch{font-size:17px;}
+    .tora-box{width:min(150px,48vw);}
+  }

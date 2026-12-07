@@ -163,6 +163,7 @@
     "日替わりのバーコードが毎日届きます。タップするだけで、その日の戦士をそのまま召喚。毎日の出会いが楽しみに。": "A new barcode arrives every day. One tap summons that day's warrior. A daily meeting to look forward to.",
     "→ 今日の戦士は このページでも見られます": "→ See today's warrior on this page",
     "グッズ": "Goods",
+    "☰ メニュー": "☰ Menu",
     "2026年12月7日": "Dec 7, 2026",
     "宣伝用Tシャツができました。タイトルロゴととら、PlayストアへのQRコードつきのTシャツをSUZURIで販売中です。白・黒・グレーの3色、3,421円。詳しくは「グッズ」ページをご覧ください。": "<strong>The promo T-shirt is ready.</strong> A T-shirt with the title logo, Tora, and a QR code to Google Play, now on sale on SUZURI. White, black, and gray, ¥3,421. See the Goods page for details.",
     "タイトルロゴととら、PlayストアへのQRコードつきの宣伝用Tシャツです。白・黒・グレーの3色で、SUZURIで販売中です。": "A promo T-shirt with the title logo, Tora, and a QR code to Google Play. White, black, and gray, now on sale on SUZURI.",
@@ -341,4 +342,23 @@
   }
   document.getElementById("stickyClose").addEventListener("click", function(){ dismissed = true; update(); });
   window.addEventListener("resize", update);
+})();
+
+(function(){
+  "use strict";
+  /* v4 ハンバーガーメニュー：開閉と、リンクをタップしたら閉じる */
+  var btn = document.getElementById("navToggle");
+  if(!btn) return;
+  var nav = btn.closest(".topnav");
+  btn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  var links = nav.querySelectorAll(".nav-links a");
+  for(var i = 0; i < links.length; i++){
+    links[i].addEventListener("click", function(){
+      nav.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    });
+  }
 })();
