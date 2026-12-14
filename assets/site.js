@@ -4,6 +4,8 @@
   /* ===== 英語表示（日本語⇔英語トグル）: 静的テキストは辞書で差し替え、動的表示は __toraSetLang が再描画する。チラシは言語ごとの専用シート（日本語版／英語版）を切り替える。 ===== */
   var I18N = {
     "お知らせ": "News",
+    "お知らせ一覧を見る →": "See all news →",
+    "アプリの更新や公式サイトのお知らせをまとめています。": "Updates about the app and this official site.",
     "どんなゲーム？": "About the Game",
     "遊び方": "How to Play",
     "遊び方 3ステップ": "How to Play: 3 Steps",
