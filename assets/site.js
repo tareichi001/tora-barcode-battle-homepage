@@ -164,6 +164,8 @@
     "→ 今日の戦士は このページでも見られます": "→ See today's warrior on this page",
     "グッズ": "Goods",
     "☰ メニュー": "☰ Menu",
+    "2026年12月11日": "Dec 11, 2026",
+    "アプリを更新しました（v0.9.30）。ストーリーの会話を自動で進めるAUTOボタンを追加しました。バトルでは攻撃が当たったときなどに漫画の擬音が出るようになり、スキャン結果には戦士の相性が表示されるようになりました。": "<strong>The app has been updated (v0.9.30).</strong> Added an AUTO button that advances story conversations automatically. Battles now show manga-style sound effects when attacks land, and scan results show each warrior's type matchup.",
     "2026年12月7日": "Dec 7, 2026",
     "宣伝用Tシャツができました。タイトルロゴととら、PlayストアへのQRコードつきのTシャツをSUZURIで販売中です。白・黒・グレーの3色、3,421円。詳しくは「グッズ」ページをご覧ください。": "<strong>The promo T-shirt is ready.</strong> A T-shirt with the title logo, Tora, and a QR code to Google Play, now on sale on SUZURI. White, black, and gray, ¥3,421. See the Goods page for details.",
     "タイトルロゴととら、PlayストアへのQRコードつきの宣伝用Tシャツです。白・黒・グレーの3色で、SUZURIで販売中です。": "A promo T-shirt with the title logo, Tora, and a QR code to Google Play. White, black, and gray, now on sale on SUZURI.",
