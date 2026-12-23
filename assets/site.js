@@ -165,6 +165,8 @@
     "日替わりのバーコードが毎日届きます。タップするだけで、その日の戦士をそのまま召喚。毎日の出会いが楽しみに。": "A new barcode arrives every day. One tap summons that day's warrior. A daily meeting to look forward to.",
     "→ 今日の戦士は このページでも見られます": "→ See today's warrior on this page",
     "グッズ": "Goods",
+    "2026年12月15日": "Dec 15, 2026",
+    "アプリを更新しました（v0.9.31）。ストーリークリア後にそのまま次の話へ進めるようになり、会話AUTOの速さも選べるようになりました。ボックスではジョブで絞り込めるようになり、たいせんは倍速×4に対応。ダメージの数字が量に応じて大きく表示され、振動のON/OFF設定も追加しました。": "<strong>The app has been updated (v0.9.31).</strong> After clearing a story episode you can now go straight to the next one, and conversation AUTO speed can be adjusted. The Box can now be filtered by job, and battles support 4x speed. Damage numbers now grow with the amount of damage, and a vibration on/off setting was added.",
     "2026年12月14日": "Dec 14, 2026",
     "宣伝用Tシャツのデザインを新しくしました。バーコードを持ったとらと、召喚された戦士ヒーローが並ぶデザインになりました。白・黒・グレーの3色、3,421円。詳しくは「グッズ」ページをご覧ください。": "<strong>The promo T-shirt got a new design.</strong> Now it shows Tora holding a barcode, side by side with the summoned warrior Hero. White, black, and gray, \u00a53,421. See the Goods page for details.",
     "☰ メニュー": "☰ Menu",
