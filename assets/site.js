@@ -228,6 +228,8 @@
     "ぽんた": "Ponta",
     "しろくろ": "Shirokuro",
     "なかま": "Friend",
+    "とらと仲間たち8人の紹介はこちら。": "Meet Tora and all eight friends.",
+    "もりのせんし大会を目指す、とらと仲間たち8人の紹介です。": "Meet Tora and friends — eight of them, aiming for the Forest Warrior Tournament.",
     "「まかせなさいうさ」": "\u201cLeave it to Usa.\u201d",
     "ミントグリーンのスカーフが目印。かわいいけれど毒舌で、大人にあこがれるお年頃です。": "Known by her mint-green scarf. Cute but sharp-tongued, and at the age where she admires grown-ups.",
     "「おれに まかせろ！ おやつも わすれるなよ」": "\u201cLeave it to me! And don\u2019t forget the snacks.\u201d",
